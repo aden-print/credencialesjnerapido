@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credenciales FLV - Acceso Rápido JNE</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .input-group {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dni-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dni-input {
+      flex: 1;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+
+    .dni-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.12);
+    }
+
+    .dni-input::placeholder {
+      letter-spacing: 0.04em;
+      font-size: 16px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.05s, opacity 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #eef2f6;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 9px;
+    }
+
+    .url-preview {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .url-preview .dni-highlight {
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--primary-soft);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .status {
+      font-size: 13px;
+      min-height: 20px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .status.warn {
+      color: #b45309;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-dni {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+    }
+
+    .history-time {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    details {
+      font-size: 13.5px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .text-input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .text-input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .batch-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .batch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid #fecaca;
+    }
+
+    .batch-link:hover {
+      background: #fee2e2;
+    }
+
+    .empty-msg {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 520px) {
+      .dni-row {
+        flex-direction: column;
+      }
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="header">
+        <div>
+          <span class="badge">JNE · DNFPE · FLV</span>
+          <h1>Credenciales de Fiscalizador</h1>
+          <p class="subtitle">Ingresa el DNI de 8 dígitos para abrir o copiar el PDF automáticamente.</p>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="dni-row">
+          <input
+            id="dniInput"
+            class="dni-input"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="8"
+            placeholder="DNI (8 dígitos)"
+            aria-label="Número de DNI del fiscalizador"
+            autofocus
+          />
+          <button id="openBtn" class="btn btn-primary" type="button" disabled>
+            Abrir PDF
+          </button>
+        </div>
+
+        <div class="url-preview" aria-live="polite">
+          <span id="urlPreviewText"></span>
+          <button id="copyBtn" class="btn btn-secondary btn-sm" type="button" disabled>
+            Copiar
+          </button>
+        </div>
+
+        <div class="actions-row">
+          <label class="toggle">
+            <input id="autoOpenToggle" type="checkbox" checked />
+            Abrir automáticamente al completar 8 dígitos
+          </label>
+          <button id="clearBtn" class="btn btn-secondary btn-sm" type="button">
+            Limpiar
+          </button>
+        </div>
+
+        <div id="statusMsg" class="status" role="status"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>Consultas recientes</span>
+        <button id="clearHistoryBtn" class="btn btn-secondary btn-sm" type="button">
+          Borrar historial
+        </button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="empty-msg">Aún no hay DNIs consultados.</p>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>
+          <span>Lista rápida (varios DNIs)</span>
+          <span style="font-size: 12px; color: var(--text-muted);">Opcional ▾</span>
+        </summary>
+        <div class="details-body">
+          <p class="subtitle">Pega varios DNIs separados por espacio, coma o salto de línea para generar sus enlaces directos:</p>
+          <textarea id="batchInput" rows="3" placeholder="Ej: 12345678, 87654321"></textarea>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="generateBatchBtn" class="btn btn-secondary btn-sm" type="button">Generar enlaces</button>
+          </div>
+          <div id="batchLinks" class="batch-links"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>
+          <span>Configuración de ruta base</span>
+          <span style="font-size: 12px; color: var(--text-muted);">Editar prefijo ▾</span>
+        </summary>
+        <div class="details-body">
+          <label for="baseUrlInput" style="font-weight: 600;">Plantilla de URL (usa {DNI} donde va el número):</label>
+          <input id="baseUrlInput" class="text-input" type="text" />
+          <div style="display: flex; gap: 8px;">
+            <button id="saveTemplateBtn" class="btn btn-secondary btn-sm" type="button">Guardar</button>
+            <button id="resetTemplateBtn" class="btn btn-secondary btn-sm" type="button">Restaurar predeterminada</button>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_TEMPLATE = "https://sites.jne.gob.pe/logindnfpe/images/20261208_{DNI}.pdf";
+    const STORAGE_TEMPLATE_KEY = "jne_flv_template";
+    const STORAGE_AUTO_KEY = "jne_flv_auto_open";
+    const STORAGE_HISTORY_KEY = "jne_flv_history";
+
+    const dniInput = document.getElementById("dniInput");
+    const openBtn = document.getElementById("openBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const autoOpenToggle = document.getElementById("autoOpenToggle");
+    const urlPreviewText = document.getElementById("urlPreviewText");
+    const statusMsg = document.getElementById("statusMsg");
+    const historyList = document.getElementById("historyList");
+    const historyEmpty = document.getElementById("historyEmpty");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const batchInput = document.getElementById("batchInput");
+    const generateBatchBtn = document.getElementById("generateBatchBtn");
+    const batchLinks = document.getElementById("batchLinks");
+    const baseUrlInput = document.getElementById("baseUrlInput");
+    const saveTemplateBtn = document.getElementById("saveTemplateBtn");
+    const resetTemplateBtn = document.getElementById("resetTemplateBtn");
+
+    let urlTemplate = localStorage.getItem(STORAGE_TEMPLATE_KEY) || DEFAULT_TEMPLATE;
+    let lastAutoOpenedDni = "";
+
+    const savedAuto = localStorage.getItem(STORAGE_AUTO_KEY);
+    if (savedAuto !== null) {
+      autoOpenToggle.checked = savedAuto === "true";
+    }
+    baseUrlInput.value = urlTemplate;
+
+    function buildUrl(dni) {
+      return urlTemplate.replace("{DNI}", dni || "XXXXXXXX");
+    }
+
+    function setStatus(text, isWarn = false) {
+      statusMsg.textContent = text;
+      statusMsg.classList.toggle("warn", isWarn);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderPreview(dni) {
+      const displayDni = dni.padEnd(8, "X");
+      const parts = urlTemplate.split("{DNI}");
+      if (parts.length === 2) {
+        urlPreviewText.innerHTML =
+          escapeHtml(parts[0]) +
+          `<span class="dni-highlight">${escapeHtml(displayDni)}</span>` +
+          escapeHtml(parts[1]);
+      } else {
+        urlPreviewText.textContent = buildUrl(displayDni);
+      }
+
+      const valid = dni.length === 8;
+      openBtn.disabled = !valid;
+      copyBtn.disabled = !valid;
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(items) {
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(items.slice(0, 15)));
+    }
+
+    function addToHistory(dni) {
+      const now = new Date();
+      const time = now.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+      const filtered = getHistory().filter((item) => item.dni !== dni);
+      filtered.unshift({ dni, time });
+      saveHistory(filtered);
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const items = getHistory();
+      historyList.innerHTML = "";
+      historyEmpty.style.display = items.length ? "none" : "block";
+      clearHistoryBtn.style.display = items.length ? "inline-flex" : "none";
+
+      items.forEach(({ dni, time }) => {
+        const li = document.createElement("li");
+        li.className = "history-item";
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+        meta.innerHTML = `<span class="history-dni">${escapeHtml(dni)}</span><span class="history-time">${escapeHtml(time)}</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "history-actions";
+
+        const openAgain = document.createElement("button");
+        openAgain.type = "button";
+        openAgain.className = "btn btn-secondary btn-sm";
+        openAgain.textContent = "Abrir";
+        openAgain.addEventListener("click", () => openPdf(dni));
+
+        const copyAgain = document.createElement("button");
+        copyAgain.type = "button";
+        copyAgain.className = "btn btn-secondary btn-sm";
+        copyAgain.textContent = "Copiar";
+        copyAgain.addEventListener("click", () => copyUrl(dni));
+
+        actions.append(openAgain, copyAgain);
+        li.append(meta, actions);
+        historyList.appendChild(li);
+      });
+    }
+
+    function openPdf(dni) {
+      if (!/^\d{8}$/.test(dni)) return;
+      const url = buildUrl(dni);
+      addToHistory(dni);
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        setStatus("El navegador bloqueó la ventana emergente. Haz clic en 'Abrir PDF' o permite ventanas emergentes.", true);
+      } else {
+        setStatus(`Abriendo credencial para DNI ${dni}...`);
+      }
+    }
+
+    async function copyUrl(dni) {
+      if (!/^\d{8}$/.test(dni)) return;
+      const url = buildUrl(dni);
+      try {
+        await navigator.clipboard.writeText(url);
+        setStatus(`Enlace copiado: ${dni}`);
+      } catch {
+        setStatus("No se pudo copiar automáticamente. Usa Ctrl+C.", true);
+      }
+    }
+
+    dniInput.addEventListener("input", () => {
+      const cleaned = dniInput.value.replace(/\D/g, "").slice(0, 8);
+      if (dniInput.value !== cleaned) {
+        dniInput.value = cleaned;
+      }
+      renderPreview(cleaned);
+
+      if (cleaned.length < 8) {
+        lastAutoOpenedDni = "";
+        setStatus("");
+      } else if (autoOpenToggle.checked && cleaned !== lastAutoOpenedDni) {
+        lastAutoOpenedDni = cleaned;
+        openPdf(cleaned);
+      }
+    });
+
+    dniInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && /^\d{8}$/.test(dniInput.value)) {
+        openPdf(dniInput.value);
+      }
+    });
+
+    openBtn.addEventListener("click", () => openPdf(dniInput.value));
+    copyBtn.addEventListener("click", () => copyUrl(dniInput.value));
+
+    clearBtn.addEventListener("click", () => {
+      dniInput.value = "";
+      lastAutoOpenedDni = "";
+      renderPreview("");
+      setStatus("");
+      dniInput.focus();
+    });
+
+    autoOpenToggle.addEventListener("change", () => {
+      localStorage.setItem(STORAGE_AUTO_KEY, String(autoOpenToggle.checked));
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_HISTORY_KEY);
+      renderHistory();
+    });
+
+    generateBatchBtn.addEventListener("click", () => {
+      const matches = batchInput.value.match(/\b\d{8}\b/g) || [];
+      const unique = [...new Set(matches)];
+      batchLinks.innerHTML = "";
+      if (!unique.length) {
+        batchLinks.innerHTML = `<p class="empty-msg">No se encontraron DNIs válidos de 8 dígitos.</p>`;
+        return;
+      }
+      unique.forEach((dni) => {
+        const a = document.createElement("a");
+        a.className = "batch-link";
+        a.href = buildUrl(dni);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = `PDF ${dni}`;
+        a.addEventListener("click", () => addToHistory(dni));
+        batchLinks.appendChild(a);
+      });
+    });
+
+    saveTemplateBtn.addEventListener("click", () => {
+      const val = baseUrlInput.value.trim();
+      if (!val.includes("{DNI}")) {
+        setStatus("La plantilla debe incluir {DNI} donde va el número.", true);
+        return;
+      }
+      urlTemplate = val;
+      localStorage.setItem(STORAGE_TEMPLATE_KEY, urlTemplate);
+      renderPreview(dniInput.value);
+      setStatus("Ruta base guardada.");
+    });
+
+    resetTemplateBtn.addEventListener("click", () => {
+      urlTemplate = DEFAULT_TEMPLATE;
+      baseUrlInput.value = urlTemplate;
+      localStorage.removeItem(STORAGE_TEMPLATE_KEY);
+      renderPreview(dniInput.value);
+      setStatus("Ruta restaurada a la predeterminada.");
+    });
+
+    renderPreview("");
+    renderHistory();
+  </script>
+</body>
+</html>
